@@ -8,7 +8,7 @@
 <meta name="description" content="Nawaz Sharif - Project Engineer with 5 years of experience in access control, video surveillance, system integration, MES and data analytics. Based in Riyadh, KSA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0b1020; --bg2:#111833; --card:#141c3a; --line:#233057;
@@ -23,6 +23,34 @@
     --shadow:0 10px 30px rgba(30,50,120,.12);
     --good:#0f9d6b;
   }
+
+  /* ARABIC + DARK: green starry theme (light theme is shared by both languages) */
+  :root[lang="ar"][data-theme="dark"]{
+    --bg:#03140d; --bg2:#072319; --card:#0a2a1e; --line:#15432f;
+    --text:#e7f5ed; --muted:#9fc6b1;
+    --accent:#34d399; --accent2:#d4af37; --good:#4ade80;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+  [lang="ar"][data-theme="dark"] body::before{
+    background:
+      radial-gradient(600px 400px at 85% -5%,rgba(212,175,55,.16),transparent 60%),
+      radial-gradient(500px 400px at 5% 30%,rgba(52,211,153,.14),transparent 60%);}
+  [lang="ar"][data-theme="dark"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 23px 41px,#fff,transparent),
+      radial-gradient(1px 1px at 131px 97px,rgba(255,255,255,.85),transparent),
+      radial-gradient(2px 2px at 211px 163px,rgba(255,236,170,.95),transparent),
+      radial-gradient(1px 1px at 61px 141px,rgba(255,255,255,.7),transparent),
+      radial-gradient(1.5px 1.5px at 177px 29px,rgba(255,255,255,.9),transparent),
+      radial-gradient(1px 1px at 293px 211px,rgba(255,236,170,.8),transparent),
+      radial-gradient(2px 2px at 89px 17px,#fff,transparent),
+      radial-gradient(1px 1px at 151px 229px,rgba(255,255,255,.75),transparent),
+      radial-gradient(1.5px 1.5px at 307px 83px,rgba(255,255,255,.9),transparent);
+    background-size:173px 173px,251px 251px,337px 337px;
+    animation:twinkle 4s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.5}to{opacity:1}}
+  [lang="ar"][data-theme="dark"] .btn.primary{box-shadow:0 8px 22px rgba(52,211,153,.3)}
+  @media(prefers-reduced-motion:reduce){[lang="ar"] body::after{animation:none}}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
@@ -48,8 +76,17 @@
   .links{display:flex;gap:22px;align-items:center}
   .links a{color:var(--muted);font-size:.92rem;font-weight:500}
   .links a:hover{color:var(--text);text-decoration:none}
-  #theme{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:1rem}
-  @media(max-width:760px){.links a:not(#theme){display:none}}
+  .nav-right{display:flex;align-items:center;gap:22px}
+  #theme,#menu,#lang{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:1rem}
+  #menu{display:none}
+  @media(max-width:760px){
+    .nav-right{gap:10px}
+    #menu{display:inline-block}
+    .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 22px 12px;box-shadow:var(--shadow)}
+    .links.open{display:flex}
+    .links a{padding:13px 0;font-size:1rem;border-bottom:1px solid var(--line)}
+    .links a:last-child{border-bottom:none}
+  }
 
   /* HERO */
   .hero{padding:96px 0 40px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
@@ -119,6 +156,20 @@
   .contact p{color:var(--muted);margin:10px auto 26px;max-width:520px}
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:44px 0 40px}
 
+  #lang{font-weight:700;min-width:42px}
+  .stat b,.job .when,.logo-text{direction:ltr;unicode-bidi:isolate}
+
+  /* ARABIC / RTL */
+  [lang="ar"] body,[lang="ar"] .role,[lang="ar"] .logo,[lang="ar"] .job .when{font-family:'Cairo','Inter',system-ui,sans-serif}
+  [lang="ar"] *{letter-spacing:0!important}
+  [dir="rtl"] h2 .mono{margin-right:0;margin-left:10px}
+  [dir="rtl"] .role .cursor{margin-left:0;margin-right:3px}
+  [dir="rtl"] .timeline{padding-left:0;padding-right:30px}
+  [dir="rtl"] .timeline::before{left:auto;right:7px}
+  [dir="rtl"] .job::before{left:auto;right:-30px}
+  [dir="rtl"] .job ul{margin:14px 18px 0 0}
+  [dir="rtl"] .job .when{float:left}
+
   /* reveal */
   .rv{opacity:0;transform:translateY(24px);transition:.7s ease}
   .rv.in{opacity:1;transform:none}
@@ -133,13 +184,17 @@
      <a class="logo" href="#top">
   <img src="photo.jpg" alt="" class="logo-img">
   <span class="logo-text">&lt;<span>nawaz</span>/&gt;</span></a>
-    <div class="links">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+    <div class="nav-right">
+      <div class="links" id="links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
       <button id="theme" aria-label="Toggle theme">☀️</button>
+      <button id="lang" aria-label="Switch to Arabic" title="Switch to Arabic">ع</button>
+      <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
     </div>
   </div>
 </nav>
@@ -149,7 +204,7 @@
   <!-- HERO -->
   <header class="hero">
     <div>
-      <span class="badge"><i class="dot"></i> Riyadh, KSA.</span>
+      <span class="badge"><i class="dot"></i> Riyadh, KSA</span>
       <h1>Hi, I'm <span class="g">Nawaz Sharif</span></h1>
       <div class="role"><span id="typed"></span><span class="cursor"></span></div>
       <p class="lead">Software and systems engineer with 5 years of experience across the full project lifecycle, from requirements and design to integration, commissioning and handover. I build secure, reliable systems for government and enterprise clients.</p>
@@ -321,7 +376,6 @@
   <!-- EDUCATION -->
   <section id="education" class="rv">
     <h2><span class="mono">05.</span>Education</h2>
-    <p class="sub"></p>
     <div class="edu">
       <div class="row"><div><b>B.Tech, Electronics &amp; Communication Engineering</b><br><small>Maulana Abul Kalam Azad University of Technology</small></div><small>2021</small></div>
       <div class="row"><div><b>Higher Secondary Examination</b><br><small>Al Ameen Mission</small></div><small>2017</small></div>
@@ -332,7 +386,7 @@
   <!-- CONTACT -->
   <section id="contact" class="rv">
     <div class="contact">
-      <h2>Let's Build Something Safe & Smart</h2>
+      <h2>Let's Build Something Safe &amp; Smart</h2>
       <p>Open to opportunities in Saudi Arabia and Middle East.</p>
       <p>I hold a transferable Iqama.</p>
       <div class="btns" style="justify-content:center">
@@ -351,6 +405,13 @@
   // Footer year
   document.getElementById('yr').textContent = new Date().getFullYear();
 
+  // UI labels per language (the page always loads in English)
+  let lang = 'en';
+  const ui = {
+    en:{light:'Switch to light mode',dark:'Switch to dark mode',open:'Open menu',close:'Close menu'},
+    ar:{light:'التبديل إلى الوضع الفاتح',dark:'التبديل إلى الوضع الداكن',open:'فتح القائمة',close:'إغلاق القائمة'}
+  };
+
   // Theme toggle (remembered when storage is available)
   const root = document.documentElement, tbtn = document.getElementById('theme');
   // The icon shows the mode you will switch TO: sun while dark, moon while light
@@ -358,8 +419,8 @@
     root.setAttribute('data-theme', t);
     tbtn.textContent = t === 'dark' ? '☀️' : '🌙';
     const next = t === 'dark' ? 'light' : 'dark';
-    tbtn.title = 'Switch to ' + next + ' mode';
-    tbtn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+    tbtn.title = ui[lang][next];
+    tbtn.setAttribute('aria-label', ui[lang][next]);
   }
   let saved = null; try { saved = localStorage.getItem('theme'); } catch(e){}
   // setTheme(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
@@ -369,8 +430,20 @@
     setTheme(t); try { localStorage.setItem('theme', t); } catch(e){}
   };
 
+  // Mobile menu
+  const menuBtn = document.getElementById('menu'), linksEl = document.getElementById('links');
+  function setMenu(open){
+    linksEl.classList.toggle('open', open);
+    menuBtn.textContent = open ? '✕' : '☰';
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', ui[lang][open ? 'close' : 'open']);
+  }
+  menuBtn.onclick = () => setMenu(!linksEl.classList.contains('open'));
+  linksEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false); });
+
   // Typing effect
-  const roles = ['Project Engineer','Access Control & VMS Specialist','Systems Integration Engineer','MES Functional Consultant','Data & Dashboard Builder'];
+  let roles = ['Project Engineer','Access Control & VMS Specialist','Systems Integration Engineer','MES Functional Consultant','Data & Dashboard Builder'];
   const el = document.getElementById('typed'); let r = 0, c = 0, del = false;
   (function tick(){
     const w = roles[r];
@@ -389,9 +462,41 @@
   const co = new IntersectionObserver(es => es.forEach(e => {
     if(!e.isIntersecting) return; co.unobserve(e.target);
     const b = e.target.querySelector('b'), end = +b.dataset.count; let n = 0;
-    const id = setInterval(() => { n++; b.textContent = n + (end >= 5 ? '+' : ''); if(n >= end) clearInterval(id); }, 120);
+    const id = setInterval(() => { n++; b.textContent = n + (end >= 5 ? '+' : ''); if(n >= end) clearInterval(id); }, Math.max(8, 700 / end));
   }), {threshold:.6});
   document.querySelectorAll('.stat').forEach(s => co.observe(s));
+
+  // Language toggle: English <-> Arabic (page always loads in English)
+  const EN_ROLES = roles.slice();
+  const AR_ROLES = ['مهندس مشاريع','أخصائي التحكم في الدخول وVMS','مهندس تكامل الأنظمة','مستشار وظيفي لأنظمة MES','مطوّر لوحات وتحليل بيانات'];
+  const AR = {"About": "نبذة عني", "Experience": "الخبرات", "Skills": "المهارات", "Projects": "المشاريع", "Contact": "تواصل", "Riyadh, KSA": "الرياض، المملكة العربية السعودية", "Hi, I'm": "مرحباً، أنا", "Nawaz Sharif": "نواز شريف", "Software and systems engineer with 5 years of experience across the full project lifecycle, from requirements and design to integration, commissioning and handover. I build secure, reliable systems for government and enterprise clients.": "مهندس برمجيات وأنظمة بخبرة 5 سنوات عبر دورة حياة المشاريع كاملة، من تحديد المتطلبات والتصميم إلى التكامل والتشغيل والتسليم. أبني أنظمة آمنة وموثوقة للجهات الحكومية وعملاء الشركات.", "Get in touch": "تواصل معي", "View experience": "عرض الخبرات", "Years of experience": "سنوات الخبرة", "Major engagements": "مشاريع رئيسية", "Govt. Sites": "مواقع حكومية", "Industry certifications": "شهادات احترافية", "Motivated, detail-oriented and known for a strong work ethic. I enjoy thinking outside the box to deliver innovative solutions in dynamic, challenging environments.": "شخص متحمس ودقيق في التفاصيل ومعروف بأخلاقيات عمل قوية. أستمتع بالتفكير خارج الصندوق لتقديم حلول مبتكرة في بيئات عمل ديناميكية وصعبة.", "Security Systems": "أنظمة الأمن", "Access control, biometrics, CCTV/VMS, and integration with fire alarm, intrusion and glass-break detection.": "التحكم في الدخول، والقياسات الحيوية، وكاميرات المراقبة وأنظمة إدارة الفيديو، والتكامل مع أنظمة إنذار الحريق والتسلل وكشف كسر الزجاج.", "Integration": "التكامل", "SAP, Active Directory, REST APIs, socket interfaces, load balancers and multi-server migrations.": "SAP وActive Directory وواجهات REST API وواجهات Socket وموازنات الأحمال وعمليات الترحيل بين الخوادم المتعددة.", "Manufacturing & Data": "التصنيع والبيانات", "Siemens Opcenter/Camstar MES configuration, SQL, Power BI dashboards and data analysis.": "إعداد أنظمة تنفيذ التصنيع Siemens Opcenter/Camstar MES، وSQL، ولوحات Power BI، وتحليل البيانات.", "Jamal Jaroudi Group": "مجموعة جمال جارودي", "More": "المزيد", "Project Engineer · National Security Center (NSC)": "مهندس مشاريع · المركز الوطني للأمن (NSC)", "Integrated and commissioned the IDCUBE Access Control System, and upgraded it to the latest release for performance, stability and security.": "دمج وتشغيل نظام التحكم في الدخول IDCUBE وترقيته إلى أحدث إصدار لتحسين الأداء والاستقرار والأمان.", "Integrated HANWHA SSM video management, Active Directory, and Fire Alarm, Intrusion and Glass Break detection systems.": "دمج نظام إدارة الفيديو HANWHA SSM وActive Directory وأنظمة إنذار الحريق والتسلل وكشف كسر الزجاج.", "Implemented Smart Access, including QR code and mobile access.": "تنفيذ الدخول الذكي، بما في ذلك الدخول عبر رمز QR والهاتف المحمول.", "Configured and commissioned master/slave controllers, IDEMIA and HID biometric readers and card readers.": "إعداد وتشغيل وحدات التحكم الرئيسية والفرعية (Master/Slave) وقارئات القياسات الحيوية IDEMIA وHID وقارئات البطاقات.", "Resolved existing issues, including cluster service problems, to improve reliability and availability.": "معالجة المشكلات القائمة، ومنها مشكلات خدمة الكلستر، لتحسين الموثوقية والتوافرية.", "Delivered HLD, SLD and LLD documentation.": "إعداد وثائق التصميم HLD وSLD وLLD.", "Managed the project end to end: initiation, planning, procurement, resources and team leadership.": "إدارة المشروع من البداية إلى النهاية: البدء والتخطيط والمشتريات والموارد وقيادة الفريق.", "Led testing, commissioning and handover, plus end-user training and knowledge transfer.": "قيادة الاختبار والتشغيل والتسليم، إضافة إلى تدريب المستخدمين النهائيين ونقل المعرفة.", "Project Engineer · ZATCA": "مهندس مشاريع · هيئة الزكاة والضريبة والجمارك (ZATCA)", "Integrated NEDAP, INVIXIUM and TBS systems from scratch, with load balancer, SAP SF and data field implementation.": "دمج أنظمة NEDAP وINVIXIUM وTBS من الصفر، مع موازن الأحمال وSAP SF وتنفيذ حقول البيانات.", "Programmed and migrated system architecture in AEmon across multiple servers.": "برمجة بنية النظام في AEmon وترحيلها عبر عدة خوادم.", "Delivered application-level customization for INVIXIUM and API/socket interface integrations.": "تنفيذ تخصيصات على مستوى التطبيق لـ INVIXIUM وتكاملات واجهات API وSocket.", "Built CCTV and Smart Table solutions for land ports and airports, and integrated chained firewalls via dry contact and TCP/IP.": "بناء حلول الكاميرات والطاولات الذكية (Smart Table) للمنافذ البرية والمطارات، ودمج جدران الحماية المتسلسلة عبر الاتصال الجاف وTCP/IP.", "Configured INVIXIUM devices over IP, Wiegand and OSDP; calculated HEX and binary values for various identifiers and readers.": "إعداد أجهزة INVIXIUM عبر IP وWiegand وOSDP، وحساب قيم HEX والقيم الثنائية لمختلف المعرّفات والقارئات.", "Maintained lookup servers and kept API CPU utilization within thresholds.": "صيانة خوادم البحث (Lookup) والحفاظ على استهلاك المعالج لواجهات API ضمن الحدود المسموحة.", "Troubleshot network, firewall, VPN, VLAN and subnet issues.": "معالجة مشكلات الشبكات وجدران الحماية وVPN وVLAN والشبكات الفرعية.", "Handled client interactions, analyzed reports and guided on-site field engineers.": "التعامل مع العملاء وتحليل التقارير وتوجيه مهندسي الموقع.", "Project Engineer · Amazon": "مهندس مشاريع · أمازون", "Single-handedly managed the whole project across the Kingdom.": "إدارة المشروع بالكامل على مستوى المملكة بشكل منفرد.", "Integrated LENEL from scratch with load balancer, SAP SF and data field implementation.": "دمج LENEL من الصفر مع موازن الأحمال وSAP SF وتنفيذ حقول البيانات.", "Installed BOSCH video management with full camera installation and servers.": "تركيب نظام إدارة الفيديو BOSCH مع تركيب الكاميرات والخوادم بالكامل.", "Prepared work orders and permits following health and safety requirements; delivered using Agile methodology.": "إعداد أوامر العمل والتصاريح وفق متطلبات الصحة والسلامة، والتنفيذ باستخدام منهجية Agile.", "Project Engineer · Zain Communication": "مهندس مشاريع · زين للاتصالات", "Configured and maintained Lenel access control panels and integrated Lenel with SAP ERP.": "إعداد وصيانة لوحات التحكم في الدخول Lenel ودمج Lenel مع SAP ERP.", "Led integration of Suprema, INVIXIUM and HID biometric/RFID readers with Lenel.": "قيادة دمج قارئات القياسات الحيوية وRFID من Suprema وINVIXIUM وHID مع Lenel.", "Supervised CCTV installation and configuration.": "الإشراف على تركيب وإعداد كاميرات المراقبة.", "Performed data analytics, management and migration for upgrades and client reporting.": "تحليل البيانات وإدارتها وترحيلها لأغراض الترقية وتقارير العملاء.", "Project Engineer · Saudi Royal Aviation": "مهندس مشاريع · الطيران الملكي السعودي", "Designed and implemented an access control system from the ground up, integrated with SAP API.": "تصميم وتنفيذ نظام تحكم في الدخول من الصفر، مدمج مع واجهة SAP API.", "Configured NEDAP control panels, arm barriers, and legacy card readers via HEX value calculation.": "إعداد لوحات تحكم NEDAP والحواجز الذراعية وقارئات البطاقات القديمة عبر حساب قيم HEX.", "Installed CCTV integrated with Milestone VMS; produced wiring diagrams and full network architecture.": "تركيب كاميرات مراقبة مدمجة مع Milestone VMS، وإعداد مخططات التوصيل وبنية الشبكة الكاملة.", "Delivered training and documentation for operational handover.": "تقديم التدريب والتوثيق لتسليم التشغيل.", "System Engineer · MES Functional Consultant": "مهندس أنظمة · مستشار وظيفي لأنظمة MES", "Tata Consultancy Services · Johnson & Johnson, Germany": "تاتا للاستشارات · جونسون آند جونسون، ألمانيا", "Led a team configuring MES / Opcenter workflows, task lists, Bill of Process, BOM, data points, specs and employee onboarding.": "قيادة فريق لإعداد مسارات عمل MES / Opcenter وقوائم المهام وBill of Process وBOM ونقاط البيانات والمواصفات وإدراج الموظفين.", "Configured e-procedure transactions, user query expressions, and product and recipe setups; handled export/import across Camstar servers.": "إعداد معاملات الإجراءات الإلكترونية وتعبيرات استعلام المستخدم وإعدادات المنتجات والوصفات، وتنفيذ التصدير والاستيراد بين خوادم Camstar.", "Worked in Agile and delivered data analysis to client requirements with zero-defect solutions.": "العمل بمنهجية Agile وتقديم تحليل البيانات وفق متطلبات العميل بحلول خالية من العيوب.", "Skills & Certifications": "المهارات والشهادات", "Vendor-certified across the major access control and VMS platforms, with a software and data foundation.": "حاصل على شهادات معتمدة من كبرى الشركات في أنظمة التحكم في الدخول وإدارة الفيديو، مع خلفية قوية في البرمجيات والبيانات.", "Certifications": "الشهادات", "Security Platforms": "المنصات الأمنية", "Programming": "البرمجة", "Infrastructure": "البنية التحتية", "Data & Industry": "البيانات والصناعة", "Design": "التصميم", "Personal Projects": "مشاريع شخصية", "A few things I've built outside of client work.": "بعض ما أنجزته خارج نطاق العمل مع العملاء.", "Company Sales Report Dashboard": "لوحة تقارير مبيعات الشركة", "Interactive Power BI dashboard on a relational SQL database showing quarterly sales trends, city-wise performance, top five customers and top-selling product categories.": "لوحة Power BI تفاعلية مبنية على قاعدة بيانات SQL علائقية، تعرض اتجاهات المبيعات الربع سنوية، والأداء حسب المدينة، وأفضل خمسة عملاء، وأكثر فئات المنتجات مبيعاً.", "Indoor Air Quality Monitor": "جهاز مراقبة جودة الهواء الداخلي", "Led a team building a smart air-pollutant monitoring device with a gas sensor, Arduino and Wi-Fi module, with remote air quality index visualization over the internet.": "قيادة فريق لبناء جهاز ذكي لمراقبة ملوثات الهواء باستخدام حساس غاز وArduino ووحدة Wi-Fi، مع عرض مؤشر جودة الهواء عن بُعد عبر الإنترنت.", "RFID in India Website": "موقع RFID in India", "Designed and developed a business website, including graphics and video assets.": "تصميم وتطوير موقع إلكتروني لنشاط تجاري، شاملاً المواد الرسومية ومقاطع الفيديو.", "Education": "التعليم", "B.Tech, Electronics & Communication Engineering": "بكالوريوس التكنولوجيا في هندسة الإلكترونيات والاتصالات", "Maulana Abul Kalam Azad University of Technology": "جامعة مولانا أبو الكلام آزاد للتكنولوجيا", "Higher Secondary Examination": "شهادة الثانوية العليا", "Secondary Examination": "شهادة الثانوية", "Al Ameen Mission": "الأمين ميشن", "Let's Build Something Safe & Smart": "لنبنِ معاً شيئاً آمناً وذكياً", "Open to opportunities in Saudi Arabia and Middle East.": "متاح لفرص العمل في المملكة العربية السعودية والشرق الأوسط.", "I hold a transferable Iqama.": "أحمل إقامة قابلة للنقل."};
+  const langBtn = document.getElementById('lang');
+  const origTitle = document.title;
+  const items = [];
+  (function collect(){
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while(n = w.nextNode()){
+      if(n.parentNode.nodeName === 'SCRIPT' || n.parentNode.nodeName === 'STYLE') continue;
+      const key = n.nodeValue.replace(/\s+/g, ' ').trim();
+      if(AR[key]) items.push({n, orig:n.nodeValue, ar:n.nodeValue.match(/^\s*/)[0] + AR[key] + n.nodeValue.match(/\s*$/)[0]});
+    }
+  })();
+  function setLang(l){
+    lang = l;
+    const ar = l === 'ar';
+    items.forEach(i => { i.n.nodeValue = ar ? i.ar : i.orig; });
+    root.lang = l;
+    root.dir = ar ? 'rtl' : 'ltr';
+    document.title = ar ? 'نواز شريف | مهندس' : origTitle;
+    roles = ar ? AR_ROLES : EN_ROLES; r = 0; c = 0; del = false;
+    langBtn.textContent = ar ? 'EN' : 'ع';
+    const lab = ar ? 'التبديل إلى الإنجليزية' : 'Switch to Arabic';
+    langBtn.title = lab; langBtn.setAttribute('aria-label', lab);
+    setTheme(root.getAttribute('data-theme'));
+    setMenu(linksEl.classList.contains('open'));
+  }
+  langBtn.onclick = () => setLang(lang === 'en' ? 'ar' : 'en');
 </script>
 </body>
 </html>
